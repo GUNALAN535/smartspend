@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend - Money Made Simple</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #2d3748;
+        }
+
+        .main-wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* LEFT SIDE - MINIMAL CLEAN */
+        .left-half {
+            flex: 1;
+            background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .left-half::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, rgba(99, 102, 241, 0.1), transparent);
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 350px;
+        }
+
+        .main-badge {
+            font-size: 80px;
+            margin-bottom: 25px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .left-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .left-subtitle {
+            font-size: 17px;
+            color: #718096;
+            margin-bottom: 45px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .feature-check {
+            font-size: 20px;
+            color: #48bb78;
+            min-width: 24px;
+        }
+
+        .feature-text {
+            font-weight: 500;
+        }
+
+        /* RIGHT SIDE - FORM */
+        .right-half {
+            flex: 1;
+            background: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .form-header {
+            margin-bottom: 32px;
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 6px;
+        }
+
+        .form-description {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .input-field {
+            margin-bottom: 18px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+            background: #f7fafc;
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .input-box::placeholder {
+            color: #cbd5e0;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        .divider-text {
+            text-align: center;
+            margin: 24px 0;
+            color: #cbd5e0;
+            font-size: 12px;
+            position: relative;
+        }
+
+        .divider-text::before,
+        .divider-text::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .divider-text::before {
+            left: 0;
+        }
+
+        .divider-text::after {
+            right: 0;
+        }
+
+        .auth-switch {
+            text-align: center;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .auth-switch a {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-switch a:hover {
+            color: #8b5cf6;
+            text-decoration: underline;
+        }
+
+        .hidden-form {
+            display: none !important;
+        }
+
+        .error-notification {
+            padding: 12px 14px;
+            background: #fed7d7;
+            border: 1px solid #fc8181;
+            border-radius: 8px;
+            color: #c53030;
+            font-size: 13px;
+            margin-bottom: 18px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .error-notification.visible {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+
+            .left-half {
+                padding: 40px 30px;
+                min-height: 45vh;
+            }
+
+            .right-half {
+                padding: 40px 30px;
+                min-height: 55vh;
+            }
+
+            .left-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .left-title {
+                font-size: 28px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+
+            .main-badge {
+                font-size: 60px;
+            }
+
+            .left-half, .right-half {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- LEFT SIDE -->
+        <div class="left-half">
+            <div class="left-content">
+                <div class="main-badge">💼</div>
+                <h1 class="left-title">SmartSpend</h1>
+                <p class="left-subtitle">Take charge of your money in minutes</p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span class="feature-text">Track spending instantly</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span class="feature-text">Set smart budgets</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span class="feature-text">Get detailed reports</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span class="feature-text">Export anytime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right-half">
+            <div class="form-box">
+                <div class="error-notification" id="errorMsg"></div>
+
+                <!-- LOGIN FORM -->
+                <div id="loginContainer">
+                    <div class="form-header">
+                        <h2 class="form-title">Welcome</h2>
+                        <p class="form-description">Sign in to manage your finances</p>
+                    </div>
+
+                    <form onsubmit="handleLogin(event)">
+                        <div class="input-field">
+                            <label class="input-label">Email Address</label>
+                            <input type="email" class="input-box" id="loginEmail" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label class="input-label">Password</label>
+                            <input type="password" class="input-box" id="loginPassword" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="submit-button">Sign In</button>
+                    </form>
+
+                    <div class="divider-text">or</div>
+
+                    <div class="auth-switch">
+                        Don't have account? <a onclick="switchToRegister()">Sign up</a>
+                    </div>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="registerContainer" class="hidden-form">
+                    <div class="form-header">
+                        <h2 class="form-title">Join Now</h2>
+                        <p class="form-description">Create your SmartSpend account</p>
+                    </div>
+
+                    <form onsubmit="handleRegister(event)">
+                        <div class="input-field">
+                            <label class="input-label">Full Name</label>
+                            <input type="text" class="input-box" id="registerName" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label class="input-label">Email Address</label>
+                            <input type="email" class="input-box" id="registerEmail" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label class="input-label">Password</label>
+                            <input type="password" class="input-box" id="registerPassword" placeholder="Min 6 characters" minlength="6" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label class="input-label">Confirm Password</label>
+                            <input type="password" class="input-box" id="registerConfirm" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="submit-button">Create Account</button>
+                    </form>
+
+                    <div class="divider-text">or</div>
+
+                    <div class="auth-switch">
+                        Already a member? <a onclick="switchToLogin()">Sign in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showError(msg) {
+            const errorEl = document.getElementById('errorMsg');
+            errorEl.textContent = msg;
+            errorEl.classList.add('visible');
+            setTimeout(() => errorEl.classList.remove('visible'), 4000);
+        }
+
+        function clearError() {
+            document.getElementById('errorMsg').classList.remove('visible');
+        }
+
+        // Safe storage helpers with error handling
+        function safeGetFromStorage(key) {
+            try {
+                const val = localStorage.getItem(key);
+                return val ? JSON.parse(val) : null;
+            } catch (e) {
+                showError('⚠️ Unable to load data. Please clear browser data and try again.');
+                return null;
+            }
+        }
+
+        function safeSetToStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (e) {
+                showError('⚠️ Storage full or unavailable. Cannot save data.');
+                return false;
+            }
+        }
+
+        // PBKDF2 password hashing function with 600,000 iterations
+        async function deriveHash(password, salt, iterations = 600000) {
+            const encoder = new TextEncoder();
+            const saltBytes = new Uint8Array(JSON.parse(atob(salt)));
+            const passwordBytes = encoder.encode(password);
+
+            const baseKey = await crypto.subtle.importKey(
+                'raw',
+                passwordBytes,
+                'PBKDF2',
+                false,
+                ['deriveBits']
+            );
+
+            const hashBuffer = await crypto.subtle.deriveBits(
+                {
+                    name: 'PBKDF2',
+                    salt: saltBytes,
+                    iterations: iterations,
+                    hash: 'SHA-256'
+                },
+                baseKey,
+                256 // 32 bytes = 256 bits
+            );
+
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function hashPasswordPBKDF2(password, salt = null, iterations = 600000) {
+            const saltBytes = salt
+                ? new Uint8Array(JSON.parse(atob(salt)))
+                : crypto.getRandomValues(new Uint8Array(16));
+
+            const saltB64 = btoa(JSON.stringify(Array.from(saltBytes)));
+            const hashHex = await deriveHash(password, saltB64, iterations);
+
+            return {
+                hash: hashHex,
+                salt: saltB64,
+                iterations: iterations,
+                algorithm: 'PBKDF2-SHA256'
+            };
+        }
+
+        async function verifyPassword(password, storedHash, salt, iterations, algorithm) {
+            // Support legacy plaintext migration (no salt property)
+            if (!salt || !iterations || !algorithm) {
+                return password === storedHash;
+            }
+            const computedHash = await deriveHash(password, salt, iterations);
+            return computedHash === storedHash;
+        }
+
+        let users = safeGetFromStorage('spend_users') || [];
+        let currentUser = safeGetFromStorage('spend_current');
+
+        if (currentUser) {
+            window.location.href = 'expense-dashboard.html';
+        }
+
+        function switchToRegister() {
+            document.getElementById('loginContainer').classList.add('hidden-form');
+            document.getElementById('registerContainer').classList.remove('hidden-form');
+            clearError();
+        }
+
+        function switchToLogin() {
+            document.getElementById('registerContainer').classList.add('hidden-form');
+            document.getElementById('loginContainer').classList.remove('hidden-form');
+            clearError();
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            let foundUser = null;
+            for (const u of users) {
+                if (u.email === email) {
+                    if (u.salt && u.iterations && u.algorithm) {
+                        // PBKDF2 hashed password
+                        if (await verifyPassword(password, u.password, u.salt, u.iterations, u.algorithm)) {
+                            foundUser = u;
+                            break;
+                        }
+                    } else {
+                        // Legacy plaintext password - migrate to PBKDF2
+                        const hashed = await hashPasswordPBKDF2(password);
+                        u.password = hashed.hash;
+                        u.salt = hashed.salt;
+                        u.iterations = hashed.iterations;
+                        u.algorithm = hashed.algorithm;
+                        users = users.filter(x => x.id !== u.id);
+                        users.push(u);
+                        safeSetToStorage('spend_users', users);
+                        foundUser = u;
+                        break;
+                    }
+                }
+            }
+
+            if (!foundUser) {
+                showError('❌ Invalid email or password');
+                return;
+            }
+
+            const sessionData = {
+                id: foundUser.id,
+                name: foundUser.name || '',
+                email: foundUser.email
+            };
+
+            safeSetToStorage('spend_current', sessionData);
+
+            window.location.href = 'expense-dashboard.html';
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+
+            if (!name || !email || !password || !confirm) {
+                showError('❌ Fill all fields');
+                return;
+            }
+
+            if (password !== confirm) {
+                showError('❌ Passwords don\'t match');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('❌ Password must be 6+ chars');
+                return;
+            }
+
+            if (users.find(u => u.email === email)) {
+                showError('❌ Email already registered');
+                return;
+            }
+
+            const hashed = await hashPasswordPBKDF2(password);
+
+            // Generate unique ID with fallback
+            const newUser = {
+                id: crypto.randomUUID ? crypto.randomUUID() : (function() {
+                    try { return crypto.randomUUID(); } catch(e) { return 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9); }
+                })(),
+                name,
+                email,
+                password: hashed.hash,
+                salt: hashed.salt,
+                iterations: hashed.iterations,
+                algorithm: hashed.algorithm
+            };
+
+            const updatedUsers = [...users, newUser];
+            if (!safeSetToStorage('spend_users', updatedUsers)) {
+                showError('❌ Failed to create account. Please try again.');
+                return;
+            }
+
+            sessionStorage.setItem('spend_current', JSON.stringify({
+                id: newUser.id,
+                name: newUser.name,
+                email: newUser.email
+            }));
+
+            window.location.href = 'expense-dashboard.html';
+        }
+    </script>
+</body>
+</html>
